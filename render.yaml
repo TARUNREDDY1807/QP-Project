@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mqx-platform
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn --bind 0.0.0.0:$PORT --chdir backend app:app"
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: USE_MYSQL
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
